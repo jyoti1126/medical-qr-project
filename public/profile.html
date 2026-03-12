@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Card</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-light">
+    <div class="container py-4">
+        <div class="card shadow-lg border-0" style="border-radius: 20px; overflow: hidden;">
+            <div class="bg-danger text-white text-center p-4">
+                <i class="fas fa-ambulance fa-3x mb-2"></i>
+                <h2>EMERGENCY PROFILE</h2>
+            </div>
+            <div class="p-4 text-center">
+                <h1 id="userName" class="display-6 fw-bold">...</h1>
+                <span id="userBlood" class="badge bg-danger fs-5 mb-4">...</span>
+                <hr>
+                <div class="mb-4 text-start">
+                    <p class="text-muted mb-1">Emergency Contact:</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 id="userContact" class="text-primary fw-bold">...</h4>
+                        <a id="callBtn" href="#" class="btn btn-primary rounded-circle p-3"><i class="fas fa-phone"></i></a>
+                    </div>
+                </div>
+                <div class="text-start bg-white p-3 rounded border">
+                    <p class="text-muted mb-1">Medical History / Allergies:</p>
+                    <p id="userAllergies" class="fw-bold text-danger">...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const userId = urlParams.get('id');
+        async function load() {
+            const res = await fetch(`/api/save-user/${userId}`);
+            const user = await res.json();
+            document.getElementById('userName').innerText = user.name;
+            document.getElementById('userBlood').innerText = user.bloodGroup;
+            document.getElementById('userContact').innerText = user.emergencyContact;
+            document.getElementById('userAllergies').innerText = user.allergies || "None";
+            document.getElementById('callBtn').href = `tel:${user.emergencyContact}`;
+        }
+        load();
+    </script>
+</body>
+</html>
